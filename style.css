@@ -167,7 +167,7 @@ nav.scrolled { box-shadow: var(--shadow); }
 
 .nav-links {
   display: flex;
-  gap: 1.6rem;
+  gap: 1.25rem;
   align-items: center;
 }
 .nav-links a {
@@ -175,8 +175,9 @@ nav.scrolled { box-shadow: var(--shadow); }
   color: var(--text-muted);
   text-decoration: none;
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   padding: 0.25rem 0;
+  white-space: nowrap;
   transition: color 0.25s ease;
 }
 .nav-links a::after {
@@ -1059,6 +1060,225 @@ footer {
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 /* =========================================
+   CERTIFICATIONS PAGE
+   ========================================= */
+.edu-certs-banner .btn { white-space: nowrap; }
+
+.certs-page {
+  min-height: calc(100vh - 120px);
+}
+.certs-hero {
+  padding: 7.5rem 2rem 5rem;
+}
+.certs-breadcrumb {
+  margin-bottom: 1.5rem;
+}
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 50px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-decoration: none;
+  box-shadow: var(--shadow);
+  transition: color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+.back-link:hover {
+  color: var(--green);
+  border-color: var(--green);
+  transform: translateX(-3px);
+}
+.certs-hero-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 2.5rem;
+  align-items: end;
+  margin-bottom: 2.5rem;
+}
+.certs-page-title {
+  font-size: clamp(2.2rem, 4.5vw, 3.1rem);
+  margin-bottom: 0.75rem;
+}
+.certs-hero .section-line {
+  margin-bottom: 1.4rem;
+}
+.certs-intro {
+  max-width: 580px;
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+.certs-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+.certs-stats .stat-card {
+  padding: 1.15rem 1rem;
+  text-align: center;
+}
+.certs-stats .stat-num {
+  font-size: 1.8rem;
+  line-height: 1.15;
+  margin-bottom: 0.2rem;
+}
+.certs-stats .stat-label {
+  font-size: 0.7rem;
+}
+.certs-controls {
+  margin-bottom: 1.75rem;
+}
+.certs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.65rem;
+}
+.cert-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.32s ease, border-color 0.32s ease;
+  --mx: 50%;
+  --my: 50%;
+}
+.cert-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(320px circle at var(--mx) var(--my), var(--spotlight), transparent 65%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 2;
+}
+.cert-card:hover::before { opacity: 1; }
+.cert-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--green-light);
+}
+.cert-card.hidden-card { display: none; }
+
+.cert-banner {
+  height: 120px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.cert-banner-icon {
+  font-size: 2.6rem;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.cert-card:hover .cert-banner-icon {
+  transform: scale(1.1);
+}
+.cert-body {
+  padding: 1.4rem 1.45rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  position: relative;
+  z-index: 3;
+}
+.cert-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+.cert-issuer {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.cert-verified {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.18rem 0.6rem;
+  border-radius: 50px;
+  background: var(--green-dim);
+  color: var(--green);
+  white-space: nowrap;
+}
+.cert-title {
+  font-family: 'Lora', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+  line-height: 1.35;
+}
+.cert-desc {
+  font-size: 0.89rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  margin-bottom: 1.1rem;
+  flex: 1;
+}
+.cert-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+  margin-bottom: 1.15rem;
+}
+.cert-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+}
+.cert-id {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-dim);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.certs-cta-box {
+  margin-top: 3rem;
+  padding: 2rem 2.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.certs-cta-text h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.3rem;
+  color: var(--text);
+}
+.certs-cta-text p {
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+.certs-cta-btns {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* =========================================
    FADE IN & RESPONSIVE
    ========================================= */
 .fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.75s ease, transform 0.75s ease; }
@@ -1072,21 +1292,28 @@ footer {
   }
 }
 
-@media (max-width: 820px) {
+@media (max-width: 920px) {
   .nav-links { display: none; }
   .menu-toggle { display: flex; }
   .cmd-trigger kbd, .cmd-trigger .cmd-label { display: none; }
   .cmd-trigger { padding: 0.45rem 0.65rem; }
+  .certs-hero-grid { grid-template-columns: 1fr; gap: 1.75rem; }
 }
 
 @media (max-width: 768px) {
   nav { padding: 0.8rem 1.25rem; }
   section { padding: 4.5rem 1.25rem; }
+  .certs-hero { padding: 6.25rem 1.25rem 4rem; }
   .about-grid, .contact-grid { grid-template-columns: 1fr; }
   .edu-card { grid-template-columns: 1fr; text-align: left; padding: 1.65rem; gap: 1rem; }
   .edu-year, .edu-status { text-align: left; }
+  .certs-cta-box { padding: 1.5rem; }
   .ui-controller { bottom: 1.15rem; right: 1.15rem; }
   .modal-embed-area iframe { height: 300px; }
+}
+
+@media (max-width: 480px) {
+  .certs-stats { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {

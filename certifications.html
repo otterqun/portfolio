@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Certifications — Rafiq Azizi</title>
+<meta name="description" content="Verified certifications and digital badges earned by Rafiq Azizi across Credly and Coddy Tech.">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-light">
+
+<canvas id="atmosphereCanvas" aria-hidden="true"></canvas>
+<div class="dot-bg" aria-hidden="true"></div>
+<div class="blob blob1" aria-hidden="true"></div>
+<div class="blob blob2" aria-hidden="true"></div>
+<div class="blob blob3" aria-hidden="true"></div>
+
+<nav id="navbar">
+  <a href="index.html#hero" class="nav-logo">Rafiq Azizi</a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html#about">About</a>
+    <a href="index.html#skills">Skills</a>
+    <a href="index.html#projects">Projects</a>
+    <a href="index.html#experience">Experience</a>
+    <a href="index.html#education">Education</a>
+    <a href="certifications.html" class="active">Certifications</a>
+    <a href="index.html#contact">Contact</a>
+  </div>
+  <div class="nav-actions">
+    <button class="cmd-trigger" id="cmdTrigger" type="button" aria-label="Open Command Palette (Ctrl+K)">
+      <span class="cmd-icon">✦</span>
+      <span class="cmd-label">Explore</span>
+      <kbd>Ctrl K</kbd>
+    </button>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+</nav>
+
+<div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+  <a href="index.html#about">About</a>
+  <a href="index.html#skills">Skills</a>
+  <a href="index.html#projects">Projects</a>
+  <a href="index.html#experience">Experience</a>
+  <a href="index.html#education">Education</a>
+  <a href="certifications.html">Certifications</a>
+  <a href="index.html#contact">Contact</a>
+  <button type="button" class="mobile-cmd-btn" id="mobileCmdBtn">✦ Quick Explore</button>
+</div>
+
+<div class="ui-controller">
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top" title="Back to top">↑</button>
+  <button class="toggle-btn" id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Toggle day and night theme">
+    <span class="icon adaptive-text" data-light="🌙" data-dark="☀️">🌙</span>
+    <span class="text adaptive-text" data-light="Night Mode" data-dark="Day Mode">Night Mode</span>
+  </button>
+</div>
+
+<main class="certs-page">
+  <section class="certs-hero fade-up visible">
+    <div class="certs-breadcrumb">
+      <a href="index.html" class="back-link">← Back to Portfolio</a>
+    </div>
+
+    <div class="certs-hero-grid">
+      <div>
+        <div class="section-label">Credentials &amp; Continuous Learning</div>
+        <h1 class="section-title certs-page-title">Certifications</h1>
+        <div class="section-line"></div>
+        <p class="certs-intro">
+          Verified digital badges and hands-on coding certifications across command-line tooling, software engineering, and technical foundations.
+        </p>
+      </div>
+
+      <div class="certs-stats">
+        <div class="stat-card">
+          <div class="stat-num" data-count="6">6</div>
+          <div class="stat-label">Total Verified</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Credly Badges</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Coddy Tech</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-controls certs-controls">
+      <div class="filter-bar" role="tablist" aria-label="Filter certifications by platform">
+        <button type="button" class="filter-btn cert-filter-btn active" data-cert-filter="all" role="tab" aria-selected="true">All <span class="filter-count">6</span></button>
+        <button type="button" class="filter-btn cert-filter-btn" data-cert-filter="credly" role="tab" aria-selected="false">Credly <span class="filter-count">3</span></button>
+        <button type="button" class="filter-btn cert-filter-btn" data-cert-filter="coddy" role="tab" aria-selected="false">Coddy Tech <span class="filter-count">3</span></button>
+      </div>
+    </div>
+
+    <div class="certs-grid" id="certsGrid">
+      <!-- CREDLY BADGE 1 -->
+      <article class="cert-card" data-platform="credly">
+        <div class="cert-banner img-bg-2">
+          <span class="cert-banner-icon" aria-hidden="true">🏅</span>
+          <span class="proj-badge">Credly</span>
+        </div>
+        <div class="cert-body">
+          <div class="cert-meta-row">
+            <span class="cert-issuer">Credly Digital Credential</span>
+            <span class="cert-verified">✓ Verified</span>
+          </div>
+          <h2 class="cert-title">Credly Digital Badge #1</h2>
+          <p class="cert-desc">Official digital credential hosted on Credly. Replace with the exact badge title, issuer, and issue date.</p>
+          <div class="cert-tags">
+            <span class="ptag">Credly</span>
+            <span class="ptag">Digital Badge</span>
+          </div>
+          <div class="cert-footer">
+            <span class="cert-id">ID · ef8274c8</span>
+            <a href="https://www.credly.com/badges/ef8274c8-bed9-4bcd-9fcc-b1acf0e48091/linked_in_profile" target="_blank" rel="noopener noreferrer" class="plink plink-demo">Verify Credential ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- CREDLY BADGE 2 -->
+      <article class="cert-card" data-platform="credly">
+        <div class="cert-banner img-bg-8">
+          <span class="cert-banner-icon" aria-hidden="true">🎖️</span>
+          <span class="proj-badge">Credly</span>
+        </div>
+        <div class="cert-body">
+          <div class="cert-meta-row">
+            <span class="cert-issuer">Credly Digital Credential</span>
+            <span class="cert-verified">✓ Verified</span>
+          </div>
+          <h2 class="cert-title">Credly Digital Badge #2</h2>
+          <p class="cert-desc">Official digital credential hosted on Credly. Replace with the exact badge title, issuer, and issue date.</p>
+          <div class="cert-tags">
+            <span class="ptag">Credly</span>
+            <span class="ptag">Digital Badge</span>
+          </div>
+          <div class="cert-footer">
+            <span class="cert-id">ID · fab721fc</span>
+            <a href="https://www.credly.com/badges/fab721fc-402c-4632-937d-c741a83fd748/linked_in_profile" target="_blank" rel="noopener noreferrer" class="plink plink-demo">Verify Credential ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- CREDLY BADGE 3 -->
+      <article class="cert-card" data-platform="credly">
+        <div class="cert-banner img-bg-3">
+          <span class="cert-banner-icon" aria-hidden="true">📜</span>
+          <span class="proj-badge">Credly</span>
+        </div>
+        <div class="cert-body">
+          <div class="cert-meta-row">
+            <span class="cert-issuer">Credly Digital Credential</span>
+            <span class="cert-verified">✓ Verified</span>
+          </div>
+          <h2 class="cert-title">Credly Digital Badge #3</h2>
+          <p class="cert-desc">Official digital credential hosted on Credly. Replace with the exact badge title, issuer, and issue date.</p>
+          <div class="cert-tags">
+            <span class="ptag">Credly</span>
+            <span class="ptag">Digital Badge</span>
+          </div>
+          <div class="cert-footer">
+            <span class="cert-id">ID · ebc02938</span>
+            <a href="https://www.credly.com/badges/ebc02938-83fa-4efc-be5e-3aaaa201c8e8/linked_in_profile" target="_blank" rel="noopener noreferrer" class="plink plink-demo">Verify Credential ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- CODDY TECH 1 -->
+      <article class="cert-card" data-platform="coddy">
+        <div class="cert-banner img-bg-1">
+          <span class="cert-banner-icon" aria-hidden="true">⌨️</span>
+          <span class="proj-badge">Coddy Tech</span>
+        </div>
+        <div class="cert-body">
+          <div class="cert-meta-row">
+            <span class="cert-issuer">Coddy Tech</span>
+            <span class="cert-verified">✓ Verified</span>
+          </div>
+          <h2 class="cert-title">Terminal &amp; Command Line — Cert 1</h2>
+          <p class="cert-desc">Hands-on interactive certification covering terminal workflows, shell commands, and CLI navigation.</p>
+          <div class="cert-tags">
+            <span class="ptag">Terminal</span>
+            <span class="ptag">Linux CLI</span>
+            <span class="ptag">Bash</span>
+          </div>
+          <div class="cert-footer">
+            <span class="cert-id">ID · fhs4B2</span>
+            <a href="https://coddy.tech/certifications/Wh9VBQ-terminal-fhs4B2" target="_blank" rel="noopener noreferrer" class="plink plink-demo">Verify Credential ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- CODDY TECH 2 -->
+      <article class="cert-card" data-platform="coddy">
+        <div class="cert-banner img-bg-6">
+          <span class="cert-banner-icon" aria-hidden="true">💻</span>
+          <span class="proj-badge">Coddy Tech</span>
+        </div>
+        <div class="cert-body">
+          <div class="cert-meta-row">
+            <span class="cert-issuer">Coddy Tech</span>
+            <span class="cert-verified">✓ Verified</span>
+          </div>
+          <h2 class="cert-title">Terminal &amp; Command Line — Cert 2</h2>
+          <p class="cert-desc">Hands-on interactive certification covering file operations, directory management, and CLI problem solving.</p>
+          <div class="cert-tags">
+            <span class="ptag">Terminal</span>
+            <span class="ptag">Linux CLI</span>
+            <span class="ptag">Shell</span>
+          </div>
+          <div class="cert-footer">
+            <span class="cert-id">ID · Mf583P</span>
+            <a href="https://coddy.tech/certifications/Wh9VBQ-terminal-Mf583P" target="_blank" rel="noopener noreferrer" class="plink plink-demo">Verify Credential ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- CODDY TECH 3 -->
+      <article class="cert-card" data-platform="coddy">
+        <div class="cert-banner img-bg-11">
+          <span class="cert-banner-icon" aria-hidden="true">🛠️</span>
+          <span class="proj-badge">Coddy Tech</span>
+        </div>
+        <div class="cert-body">
+          <div class="cert-meta-row">
+            <span class="cert-issuer">Coddy Tech</span>
+            <span class="cert-verified">✓ Verified</span>
+          </div>
+          <h2 class="cert-title">Terminal &amp; Command Line — Cert 3</h2>
+          <p class="cert-desc">Hands-on interactive certification covering practical command-line scripting and terminal mastery.</p>
+          <div class="cert-tags">
+            <span class="ptag">Terminal</span>
+            <span class="ptag">Linux CLI</span>
+            <span class="ptag">Scripting</span>
+          </div>
+          <div class="cert-footer">
+            <span class="cert-id">ID · JRk84c</span>
+            <a href="https://coddy.tech/certifications/Wh9VBQ-terminal-JRk84c" target="_blank" rel="noopener noreferrer" class="plink plink-demo">Verify Credential ↗</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="certs-cta-box">
+      <div class="certs-cta-text">
+        <h3>Want to see how I apply these skills?</h3>
+        <p>Explore my AI, Computer Vision, AR/VR, and Fullstack projects on the main portfolio.</p>
+      </div>
+      <div class="certs-cta-btns">
+        <a href="index.html#projects" class="btn btn-primary">View Projects</a>
+        <a href="Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Download CV</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-brand">Rafiq Azizi</div>
+  <div>Crafted &amp; designed with care · 2026</div>
+  <div class="footer-sub">Technology Enthusiast · Malaysia</div>
+</footer>
+
+<!-- COMMAND PALETTE MODAL -->
+<div class="modal-backdrop" id="cmdModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Quick Explore">
+  <div class="modal-dialog modal-cmd">
+    <div class="cmd-header">
+      <span class="cmd-search-icon">✦</span>
+      <input type="text" id="cmdInput" class="cmd-input" placeholder="Search sections, pages, or quick actions..." autocomplete="off">
+      <kbd class="cmd-esc">ESC</kbd>
+    </div>
+    <div class="cmd-results" id="cmdResults"></div>
+  </div>
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

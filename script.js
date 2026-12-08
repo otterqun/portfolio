@@ -346,12 +346,31 @@ if (resetProjectFilters) {
   });
 }
 
-// Cursor spotlight on project cards
-projectCards.forEach(card => {
+// Cursor spotlight on project & cert cards
+const certCards = Array.from(document.querySelectorAll('.cert-card'));
+const certFilterBtns = document.querySelectorAll('.cert-filter-btn');
+
+[...projectCards, ...certCards].forEach(card => {
   card.addEventListener('mousemove', e => {
     const rect = card.getBoundingClientRect();
     card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
     card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  });
+});
+
+certFilterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const filter = btn.dataset.certFilter || 'all';
+    certFilterBtns.forEach(b => {
+      const isActive = b === btn;
+      b.classList.toggle('active', isActive);
+      b.setAttribute('aria-selected', String(isActive));
+    });
+    certCards.forEach(card => {
+      const platform = card.dataset.platform || '';
+      const show = filter === 'all' || platform === filter;
+      card.classList.toggle('hidden-card', !show);
+    });
   });
 });
 
@@ -479,14 +498,15 @@ const cmdResults = document.getElementById('cmdResults');
 function buildCmdItems() {
   const items = [
     { group: 'Quick Actions', title: 'Toggle Day / Night Theme', sub: isDarkMode ? 'Switch to Sunny Forest' : 'Switch to Mystical Night', action: () => { toggleTheme(); closeAllModals(); } },
-    { group: 'Quick Actions', title: 'Download CV (PDF)', sub: 'Rafiq Azizi Resume.pdf', action: () => { window.open('Rafiq Azizi Resume.pdf', '_blank', 'noopener,noreferrer'); closeAllModals(); } },
-    { group: 'Quick Actions', title: 'Draft a Message', sub: 'Open Contact Modal', action: () => { closeAllModals(); openModal(document.getElementById('messageModal')); } },
-    { group: 'Sections', title: 'Chapter 01 — About Me', sub: '#about', action: () => jumpTo('#about') },
-    { group: 'Sections', title: 'Chapter 02 — Tech Stack', sub: '#skills', action: () => jumpTo('#skills') },
-    { group: 'Sections', title: 'Chapter 03 — Projects', sub: '#projects', action: () => jumpTo('#projects') },
-    { group: 'Sections', title: 'Chapter 04 — Experience', sub: '#experience', action: () => jumpTo('#experience') },
-    { group: 'Sections', title: 'Chapter 05 — Education', sub: '#education', action: () => jumpTo('#education') },
-    { group: 'Sections', title: 'Chapter 06 — Contact', sub: '#contact', action: () => jumpTo('#contact') }
+    { group: 'Quick Actions', title: 'Download CV (PDF)', sub: 'Resume.pdf', action: () => { window.open('Resume.pdf', '_blank', 'noopener,noreferrer'); closeAllModals(); } },
+    ...(document.getElementById('messageModal') ? [{ group: 'Quick Actions', title: 'Draft a Message', sub: 'Open Contact Modal', action: () => { closeAllModals(); openModal(document.getElementById('messageModal')); } }] : []),
+    { group: 'Pages & Sections', title: 'Certifications & Badges', sub: 'certifications.html', action: () => { window.location.href = 'certifications.html'; } },
+    { group: 'Pages & Sections', title: 'Chapter 01 — About Me', sub: '#about', action: () => jumpTo('#about') },
+    { group: 'Pages & Sections', title: 'Chapter 02 — Tech Stack', sub: '#skills', action: () => jumpTo('#skills') },
+    { group: 'Pages & Sections', title: 'Chapter 03 — Projects', sub: '#projects', action: () => jumpTo('#projects') },
+    { group: 'Pages & Sections', title: 'Chapter 04 — Experience', sub: '#experience', action: () => jumpTo('#experience') },
+    { group: 'Pages & Sections', title: 'Chapter 05 — Education', sub: '#education', action: () => jumpTo('#education') },
+    { group: 'Pages & Sections', title: 'Chapter 06 — Contact', sub: '#contact', action: () => jumpTo('#contact') }
   ];
 
   projectCards.forEach(card => {
@@ -509,7 +529,12 @@ function buildCmdItems() {
 
 function jumpTo(selector) {
   closeAllModals();
-  document.querySelector(selector)?.scrollIntoView({ behavior: 'smooth' });
+  const target = document.querySelector(selector);
+  if (target) {
+    target.scrollIntoView({ behavior: 'smooth' });
+  } else {
+    window.location.href = `index.html${selector}`;
+  }
 }
 
 function renderCmdResults(query = '') {
